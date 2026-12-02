@@ -1,0 +1,51 @@
+/* ---------------------------------------------------------------------------
+   NOIR & CRUMB — keyframes, ambient motion and reduced-motion safeguards
+--------------------------------------------------------------------------- */
+
+/* hero scroll cue */
+@keyframes cue-drop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* map pin pulse */
+@keyframes pin-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-swap {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.marquee-track { animation: marquee 46s linear infinite; }
+.cue-line span { animation: cue-drop 2.2s var(--ease-inout) infinite; }
+.map-pulse { animation: pin-pulse 2.6s ease-out infinite; }
+.spin { animation: spin 0.9s linear infinite; }
+.fade-swap { animation: fade-swap 0.5s var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .cue-line span,
+  .map-pulse,
+  .spin,
+  .fade-swap {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
